@@ -1,0 +1,70 @@
+total_instances: 1950  graph+start+goal combinations; every config ran on each
+total_runs: 15600  one row per (instance, configuration)
+instances[A_factorial]: 1800  
+instances[C_variation]: 50  
+instances[D_split]: 50  
+instances[D_wall]: 50  
+all_reported_paths_valid: 1  every step is an edge and reported cost == sum of edge costs
+solvable_instances: 1900  
+unsolvable_instances: 50  all from D_split (wall with no gap)
+unsolvable_all_configs_report_failure: 1  
+astar_normal_matches_ucs_cost: 1900/1900  admissible
+astar_weakened_matches_ucs_cost: 1900/1900  admissible
+astar_zero_matches_ucs_cost: 1900/1900  admissible
+astar_inflated_matches_ucs_cost: 1116/1900  inadmissible probe (h x 2)
+factorial_astar-normal_mean_expansion_reduction_vs_ucs_pct: 51.62  
+factorial_astar-normal_median_expansion_reduction_vs_ucs_pct: 53.33  
+factorial_astar-weakened_mean_expansion_reduction_vs_ucs_pct: 27.97  
+factorial_astar-weakened_median_expansion_reduction_vs_ucs_pct: 26.67  
+factorial_astar-zero_mean_expansion_reduction_vs_ucs_pct: 0.0  
+factorial_astar-zero_median_expansion_reduction_vs_ucs_pct: 0.0  
+factorial_astar-inflated_mean_expansion_reduction_vs_ucs_pct: 67.91  
+factorial_astar-inflated_median_expansion_reduction_vs_ucs_pct: 74.04  
+factorial_greedy-normal_mean_expansion_reduction_vs_ucs_pct: 73.57  
+factorial_greedy-normal_median_expansion_reduction_vs_ucs_pct: 78.26  
+factorial_greedy-zero_mean_expansion_reduction_vs_ucs_pct: -2.32  
+factorial_greedy-zero_median_expansion_reduction_vs_ucs_pct: 0.0  
+factorial_astar_normal_reduction_min_pct: 0.0  
+factorial_astar_normal_reduction_max_pct: 94.21  
+factorial_astar_normal_explored_fewer_than_ucs: 1780/1800  
+factorial_astar_normal_explored_more_than_ucs: 0/1800  
+factorial_greedy-normal_mean_cost_penalty_pct: 12.022  
+factorial_greedy-normal_median_cost_penalty_pct: 4.27  
+factorial_greedy-normal_p90_cost_penalty_pct: 34.79  
+factorial_greedy-normal_max_cost_penalty_pct: 146.046  
+factorial_greedy-normal_suboptimal_instances: 1192/1800  
+factorial_greedy-zero_mean_cost_penalty_pct: 10.906  
+factorial_greedy-zero_median_cost_penalty_pct: 3.105  
+factorial_greedy-zero_p90_cost_penalty_pct: 32.432  
+factorial_greedy-zero_max_cost_penalty_pct: 146.046  
+factorial_greedy-zero_suboptimal_instances: 1180/1800  
+factorial_astar-inflated_mean_cost_penalty_pct: 2.33  
+factorial_astar-inflated_median_cost_penalty_pct: 0.0  
+factorial_astar-inflated_p90_cost_penalty_pct: 8.221  
+factorial_astar-inflated_max_cost_penalty_pct: 58.157  
+factorial_astar-inflated_suboptimal_instances: 737/1800  
+greedy_weakened_identical_to_greedy_normal: 1950/1950  scaling h by a constant does not change Greedy's ordering
+factorial_astar_normal_mean_runtime_ratio_vs_ucs: 0.7083  <1 means faster than UCS
+size25_ucs_mean_runtime_ms: 0.02641  
+size25_greedy-normal_mean_runtime_ms: 0.01449  
+size25_astar-normal_mean_runtime_ms: 0.02044  
+size50_ucs_mean_runtime_ms: 0.04691  
+size50_greedy-normal_mean_runtime_ms: 0.01967  
+size50_astar-normal_mean_runtime_ms: 0.03326  
+size100_ucs_mean_runtime_ms: 0.09349  
+size100_greedy-normal_mean_runtime_ms: 0.02988  
+size100_astar-normal_mean_runtime_ms: 0.063  
+size250_ucs_mean_runtime_ms: 0.24865  
+size250_greedy-normal_mean_runtime_ms: 0.05598  
+size250_astar-normal_mean_runtime_ms: 0.14852  
+size500_ucs_mean_runtime_ms: 0.54594  
+size500_greedy-normal_mean_runtime_ms: 0.08747  
+size500_astar-normal_mean_runtime_ms: 0.30869  
+wall_ucs_mean_nodes_explored: 143.16  
+wall_ucs_mean_cost_penalty_pct: 0.0  
+wall_greedy-normal_mean_nodes_explored: 47.14  
+wall_greedy-normal_mean_cost_penalty_pct: 21.722  
+wall_astar-normal_mean_nodes_explored: 125.14  
+wall_astar-normal_mean_cost_penalty_pct: 0.0  
+wall_astar_normal_mean_reduction_vs_ucs_pct: 12.24  
+wall_vs_factorial_long: see agg_difficult_disconnected.csv  heuristic points into the wall, so A*'s advantage shrinks

@@ -1,0 +1,30 @@
+# Python / tooling
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Secrets and local config
+.env
+.env.*
+*.key
+*.pem
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Private course submission material (rubric mapping, presentation handoff, submission bundle)
+ai-final-deliverables/
+ai-final-deliverables.zip
+
+# Local run artefacts (logs contain machine-specific paths; quick runs are smoke tests only)
+results/full_run_log.txt
+results/superseded/full_run_log.txt
+results/raw_results_quick.csv
+results/run_metadata_quick.txt

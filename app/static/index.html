@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Intelligent Route-Planning Agent</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Intelligent Route-Planning Agent</h1>
+    <p class="sub">SOFE 3720 · Option 1 · Uniform Cost Search vs Greedy Best-First vs A* on a simulated campus (edge cost = travel time, minutes)</p>
+  </div>
+  <div class="offline">Runs fully offline</div>
+</header>
+
+<main class="layout">
+  <aside class="panel controls">
+    <section>
+      <h2>1 · Campus map</h2>
+      <label>Map size (nodes)
+        <input id="size" data-testid="size" type="number" min="5" max="1000" step="1" value="50">
+      </label>
+      <label>Walkway density
+        <select id="density" data-testid="density">
+          <option value="low">Low (k = 2)</option>
+          <option value="medium" selected>Medium (k = 4)</option>
+          <option value="high">High (k = 7)</option>
+        </select>
+      </label>
+      <label>Cost distribution
+        <select id="cost_dist" data-testid="cost_dist">
+          <option value="constant">Constant (factor 1)</option>
+          <option value="uniform" selected>Uniform</option>
+          <option value="skewed">Skewed (long tail)</option>
+          <option value="bimodal">Bimodal (congested)</option>
+        </select>
+      </label>
+      <label>Cost variation (0 – 5)
+        <input id="variation" data-testid="variation" type="number" min="0" max="5" step="0.1" value="1">
+      </label>
+      <label>Seed
+        <span class="row">
+          <input id="seed" data-testid="seed" type="number" step="1" value="42">
+          <button type="button" id="randomSeed" class="ghost" title="Random seed">Random</button>
+        </span>
+      </label>
+      <label>Obstacle
+        <select id="barrier" data-testid="barrier">
+          <option value="none" selected>None</option>
+          <option value="wall">Wall with one gap (difficult)</option>
+          <option value="split">Wall, no gap (disconnected)</option>
+        </select>
+      </label>
+      <button id="generate" data-testid="generate" class="primary">Generate Map</button>
+    </section>
+
+    <section>
+      <h2>2 · Start and destination</h2>
+      <label>Start
+        <select id="start" data-testid="start"></select>
+      </label>
+      <label>Destination
+        <select id="goal" data-testid="goal"></select>
+      </label>
+      <label>Random pair by straight-line distance
+        <span class="row">
+          <select id="distance" data-testid="distance">
+            <option value="short">Short</option>
+            <option value="medium">Medium</option>
+            <option value="long" selected>Long</option>
+          </select>
+          <button type="button" id="pickPair" data-testid="pick-pair" class="ghost">Pick</button>
+        </span>
+      </label>
+      <div class="clickmode">Map click sets:
+        <label class="inline"><input type="radio" name="clickmode" value="start" checked> start</label>
+        <label class="inline"><input type="radio" name="clickmode" value="goal"> destination</label>
+      </div>
+    </section>
+
+    <section>
+      <h2>3 · Search</h2>
+      <label>Algorithm
+        <select id="algorithm" data-testid="algorithm">
+          <option value="ucs">Uniform Cost Search (f = g)</option>
+          <option value="greedy">Greedy Best-First (f = h)</option>
+          <option value="astar" selected>A* Search (f = g + h)</option>
+        </select>
+      </label>
+      <label>Heuristic h(n)
+        <select id="heuristic" data-testid="heuristic">
+          <option value="normal" selected>Normal: straight-line / v_max</option>
+          <option value="weakened">Weakened: 0.5 × normal</option>
+          <option value="zero">Zero: h = 0</option>
+        </select>
+      </label>
+      <label class="inline"><input type="checkbox" id="animate" data-testid="animate"> Animate exploration</label>
+      <button id="run" data-testid="run" class="primary">Run Search</button>
+      <button id="compare" data-testid="compare" class="secondary">Compare All Algorithms</button>
+    </section>
+    <p id="error" class="error" data-testid="error" role="alert"></p>
+  </aside>
+
+  <section class="panel mapview">
+    <div class="maphead">
+      <h2 id="mapTitle">Campus graph</h2>
+      <div id="mapStats" class="stats" data-testid="map-stats"></div>
+    </div>
+    <svg id="map" data-testid="map" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid meet"></svg>
+    <div class="legend">
+      <span><i class="dot start"></i>Start</span>
+      <span><i class="dot goal"></i>Destination</span>
+      <span><i class="dot explored"></i>Explored (expanded)</span>
+      <span><i class="line path"></i>Route found</span>
+      <span><i class="sq building"></i>Building</span>
+      <span><i class="dot junction"></i>Intersection</span>
+    </div>
+  </section>
+
+  <section class="panel results">
+    <h2>Search result</h2>
+    <div id="resultCards" class="cards" data-testid="result"></div>
+    <details id="pathDetails"><summary>Route details</summary><ol id="pathList"></ol></details>
+    <p class="note">Nodes explored = nodes removed from the frontier and goal-tested (goal included).
+      Runtime = median wall-clock time of repeated identical runs.</p>
+  </section>
+
+  <section class="panel compare" id="compareSection" hidden>
+    <h2>Side-by-side comparison (identical map, costs, start and destination)</h2>
+    <div class="minis" id="minis"></div>
+    <table id="compareTable" data-testid="compare-table">
+      <thead><tr>
+        <th>Algorithm</th><th>Heuristic</th><th>Result</th><th>Path cost (min)</th><th>vs optimal</th>
+        <th>Nodes explored</th><th>Nodes generated</th><th>Runtime (ms)</th><th>Path valid</th>
+      </tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="compareSummary" class="summary" data-testid="compare-summary"></p>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>
